@@ -7,6 +7,13 @@ I answered: Within 15 minutes of the nightly crawl, the seller gets one email an
 The Investor, 86 out of 100: You counted the hours between a broken button and an angry email, and that is the product.
 """
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(PITCH)
+
+def main():
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(PITCH)
+
+
+if __name__ == "__main__":
+    main()
